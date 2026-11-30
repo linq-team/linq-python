@@ -99,6 +99,11 @@ class Data(BaseModel):
 
     Describes which part of a message was edited and when. Only text parts can be edited.
     Only available for subscriptions using `webhook_version: "2026-02-03"`.
+
+    Unlike `message.received`, reactions and poll events, an edit does not carry
+    `device_id`: we cannot yet identify the device an edit came from. Any device on the
+    sender's Apple ID can edit a message, so the original message's `device_id` does not
+    tell you who made the edit.
     """
 
     id: str
@@ -143,6 +148,11 @@ class MessageEditedWebhookEvent(BaseModel):
 
     Describes which part of a message was edited and when. Only text parts can be
     edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
+
+    Unlike `message.received`, reactions and poll events, an edit does not carry
+    `device_id`: we cannot yet identify the device an edit came from. Any device on
+    the sender's Apple ID can edit a message, so the original message's `device_id`
+    does not tell you who made the edit.
     """
 
     event_id: str

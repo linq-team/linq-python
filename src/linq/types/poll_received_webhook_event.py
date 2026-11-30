@@ -75,6 +75,30 @@ class Data(BaseModel):
 
     updated_at: datetime
 
+    device_first_seen_at: Optional[datetime] = None
+    """
+    When the sending device was first seen for this sender (this item's time for a
+    newly seen device). Absent for SMS/RCS, for items from your own line, and when
+    the device could not be identified.
+    """
+
+    device_id: Optional[str] = None
+    """
+    An opaque identifier for the sending device, stable per device and the same
+    across messages, reactions and poll votes from it. Pair it with `device_status`
+    to tell a sender's devices apart, including after a new device has become
+    `known`. Absent for SMS/RCS, for items from your own line, and when the device
+    could not be identified.
+    """
+
+    device_status: Optional[Literal["first_contact", "known", "new"]] = None
+    """The device a sender used, relative to devices we've seen from them before.
+
+    `first_contact` = their first device (first message we've seen from this
+    sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+    for a sender who already had one (the account/SIM-takeover signal).
+    """
+
     sender_handle: Optional[ChatHandle] = None
     """The line that created the poll (is_me=false for an inbound poll)."""
 
