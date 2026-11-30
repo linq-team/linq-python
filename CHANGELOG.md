@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.72.1](https://github.com/linq-team/linq-python/compare/v0.72.0...v0.72.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* clarify poll option creator and sender semantics ([b01a802](https://github.com/linq-team/linq-python/commit/b01a802d67f6ebdebed2f4dced3b5a9428d55598))
+
 ## [0.72.0](https://github.com/linq-team/linq-python/compare/v0.71.5...v0.72.0) (2026-11-30)
 
 
