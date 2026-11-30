@@ -53,10 +53,9 @@ class DataPollOption(BaseModel):
 
     creator_handle: ChatHandle
     """
-    The participant who added this option (poll creator for the initial options;
-    whoever added later ones). On a poll.updated this differs from the event's
-    `sender_handle` whenever a remote participant added the option. Null when
-    unknown.
+    The participant who added this option: the poll creator for the options the poll
+    was created with, whoever added it for later ones. On a poll.updated it matches
+    the event's `sender_handle`.
     """
 
     option_id: str
