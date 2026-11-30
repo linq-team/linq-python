@@ -22,10 +22,9 @@ class DataAddedOption(BaseModel):
 
     creator_handle: ChatHandle
     """
-    The participant who added this option (poll creator for the initial options;
-    whoever added later ones). On a poll.updated this differs from the event's
-    `sender_handle` whenever a remote participant added the option. Null when
-    unknown.
+    The participant who added this option: the poll creator for the options the poll
+    was created with, whoever added it for later ones. On a poll.updated it matches
+    the event's `sender_handle`.
     """
 
     option_id: str
@@ -58,14 +57,18 @@ class Data(BaseModel):
     """Chat info for poll webhook events."""
 
     direction: Literal["inbound", "outbound"]
+    """
+    Who added the option(s): `outbound` if your line did, `inbound` if another
+    participant did. It describes the add, not the poll, so adding an option to a
+    participant's poll is `outbound`.
+    """
 
     message_id: str
 
     sender_handle: ChatHandle
-    """Your line — the one that received or sent this update.
-
-    Always present. On an inbound update this is NOT who added the option: use
-    `added_options[].creator_handle` for that, which will be the remote participant.
+    """
+    The participant who added the option(s): your line if you added them, otherwise
+    the participant who did. Independent of who created the poll. Always present.
     """
 
     service: str
