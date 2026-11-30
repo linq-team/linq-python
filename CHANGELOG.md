@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.72.0](https://github.com/linq-team/linq-python/compare/v0.71.5...v0.72.0) (2026-11-30)
+
+
+### Features
+
+* add device identification to webhooks for inbound messages and reactions ([a433ec2](https://github.com/linq-team/linq-python/commit/a433ec236610e2b596dab241d2964e0218c1b9fc))
+
 ## [0.71.5](https://github.com/linq-team/linq-python/compare/v0.71.4...v0.71.5) (2026-11-24)
 
 
