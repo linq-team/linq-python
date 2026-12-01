@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.72.2](https://github.com/linq-team/linq-python/compare/v0.72.1...v0.72.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* add device identification to message edit events ([26d717e](https://github.com/linq-team/linq-python/commit/26d717eb4681c67f036739d4f3754f457734d945))
+
 ## [0.72.1](https://github.com/linq-team/linq-python/compare/v0.72.0...v0.72.1) (2026-11-30)
 
 
