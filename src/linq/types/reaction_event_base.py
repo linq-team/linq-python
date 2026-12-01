@@ -72,10 +72,10 @@ class ReactionEventBase(BaseModel):
     device_id: Optional[str] = None
     """
     An opaque identifier for the sending device, stable per device and the same
-    across messages, reactions and poll votes from it. Pair it with `device_status`
-    to tell a sender's devices apart, including after a new device has become
-    `known`. Absent for SMS/RCS, for items from your own line, and when the device
-    could not be identified.
+    across messages, edits, reactions and poll votes from it. Pair it with
+    `device_status` to tell a sender's devices apart, including after a new device
+    has become `known`. Absent for SMS/RCS, for items from your own line, and when
+    the device could not be identified.
     """
 
     device_status: Optional[Literal["first_contact", "known", "new"]] = None

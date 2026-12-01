@@ -100,10 +100,10 @@ class Data(BaseModel):
     Describes which part of a message was edited and when. Only text parts can be edited.
     Only available for subscriptions using `webhook_version: "2026-02-03"`.
 
-    Unlike `message.received`, reactions and poll events, an edit does not carry
-    `device_id`: we cannot yet identify the device an edit came from. Any device on the
-    sender's Apple ID can edit a message, so the original message's `device_id` does not
-    tell you who made the edit.
+    On an inbound iMessage edit, `device_id`, `device_status` and `device_first_seen_at`
+    describe the device that made the edit, which may differ from the device that sent the
+    original message (any device on the sender's Apple ID can edit it). They are absent when
+    that device could not be identified; they are never copied from the original message.
     """
 
     id: str
@@ -123,6 +123,30 @@ class Data(BaseModel):
 
     sender_handle: ChatHandle
     """The handle that sent (and edited) this message"""
+
+    device_first_seen_at: Optional[datetime] = None
+    """
+    When the sending device was first seen for this sender (this item's time for a
+    newly seen device). Absent for SMS/RCS, for items from your own line, and when
+    the device could not be identified.
+    """
+
+    device_id: Optional[str] = None
+    """
+    An opaque identifier for the sending device, stable per device and the same
+    across messages, edits, reactions and poll votes from it. Pair it with
+    `device_status` to tell a sender's devices apart, including after a new device
+    has become `known`. Absent for SMS/RCS, for items from your own line, and when
+    the device could not be identified.
+    """
+
+    device_status: Optional[Literal["first_contact", "known", "new"]] = None
+    """The device a sender used, relative to devices we've seen from them before.
+
+    `first_contact` = their first device (first message we've seen from this
+    sender); `known` = a device we've seen before; `new` = a device we have NOT seen
+    for a sender who already had one (the account/SIM-takeover signal).
+    """
 
     zero_retention: Optional[bool] = None
     """True when the edited message is on a zero-day-retention line.
@@ -149,10 +173,11 @@ class MessageEditedWebhookEvent(BaseModel):
     Describes which part of a message was edited and when. Only text parts can be
     edited. Only available for subscriptions using `webhook_version: "2026-02-03"`.
 
-    Unlike `message.received`, reactions and poll events, an edit does not carry
-    `device_id`: we cannot yet identify the device an edit came from. Any device on
-    the sender's Apple ID can edit a message, so the original message's `device_id`
-    does not tell you who made the edit.
+    On an inbound iMessage edit, `device_id`, `device_status` and
+    `device_first_seen_at` describe the device that made the edit, which may differ
+    from the device that sent the original message (any device on the sender's Apple
+    ID can edit it). They are absent when that device could not be identified; they
+    are never copied from the original message.
     """
 
     event_id: str
