@@ -36,9 +36,12 @@ class AttachmentCreateParams(TypedDict, total=False):
     application/x-iwork-keynote-sffkey, application/epub+zip, application/zip,
     application/x-gzip
 
-    **Transcoded on delivery:**
+    **Converted when received:** a Linq iMessage line converts these when it
+    receives them. Files you send are delivered as-is. See
+    [Receiving Images and Audio](/channel/imessage/api/resources/attachments#receiving-images-and-audio).
 
-    - `audio/x-caf` — CAF files are transcoded to `audio/mp4` for delivery.
+    - `audio/x-caf` — converted to `audio/mp4` (M4A).
+    - `image/tiff` — converted to `image/jpeg`.
 
     **Deprecated (accepted but transcoded):**
 
@@ -48,7 +51,6 @@ class AttachmentCreateParams(TypedDict, total=False):
       will be delivered as audio/x-m4a.
     - `audio/aiff` — Deprecated. Use `audio/x-aiff` instead. Files sent as
       audio/aiff will be delivered as audio/x-aiff.
-    - `image/tiff` — Accepted, but TIFF images are transcoded to JPEG for delivery.
 
     **Unsupported:** FLAC, OGG, and executable files are explicitly rejected.
     """
