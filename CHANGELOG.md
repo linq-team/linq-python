@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.73.0](https://github.com/linq-team/linq-python/compare/v0.72.2...v0.73.0) (2026-12-02)
+
+
+### Features
+
+* clarify imessage media format conversions for inbound and outbound ([5f090cd](https://github.com/linq-team/linq-python/commit/5f090cd7f2881430c830226ec34c9fbcaab14882))
+
 ## [0.72.2](https://github.com/linq-team/linq-python/compare/v0.72.1...v0.72.2) (2026-12-01)
 
 
