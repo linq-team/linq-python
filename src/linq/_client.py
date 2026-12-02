@@ -315,6 +315,19 @@ class LinqAPIV3(SyncAPIClient):
         - **Documents:** PDF, TXT, RTF, CSV, Office formats, ZIP
         - **Contact & Calendar:** VCF, ICS
 
+        Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Images and Audio
+
+        On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
+
+        | Contact sent | You receive |
+        |---|---|
+        | HEIC, HEIF, TIFF | JPEG: `mime_type` is `image/jpeg` and `filename` ends in `.jpeg` |
+        | CAF (voice memo) | M4A: `mime_type` is `audio/mp4` and `filename` ends in `.m4a` |
+
+        `size_bytes` is the size of the converted file. Everything else arrives unchanged.
+
         ## Audio: Attachment vs Voice Memo
 
         Audio files sent as media parts appear as **downloadable file attachments** in iMessage.
@@ -1532,6 +1545,19 @@ class AsyncLinqAPIV3(AsyncAPIClient):
         - **Documents:** PDF, TXT, RTF, CSV, Office formats, ZIP
         - **Contact & Calendar:** VCF, ICS
 
+        Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Images and Audio
+
+        On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
+
+        | Contact sent | You receive |
+        |---|---|
+        | HEIC, HEIF, TIFF | JPEG: `mime_type` is `image/jpeg` and `filename` ends in `.jpeg` |
+        | CAF (voice memo) | M4A: `mime_type` is `audio/mp4` and `filename` ends in `.m4a` |
+
+        `size_bytes` is the size of the converted file. Everything else arrives unchanged.
+
         ## Audio: Attachment vs Voice Memo
 
         Audio files sent as media parts appear as **downloadable file attachments** in iMessage.
@@ -2683,6 +2709,19 @@ class LinqAPIV3WithRawResponse:
         - **Documents:** PDF, TXT, RTF, CSV, Office formats, ZIP
         - **Contact & Calendar:** VCF, ICS
 
+        Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Images and Audio
+
+        On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
+
+        | Contact sent | You receive |
+        |---|---|
+        | HEIC, HEIF, TIFF | JPEG: `mime_type` is `image/jpeg` and `filename` ends in `.jpeg` |
+        | CAF (voice memo) | M4A: `mime_type` is `audio/mp4` and `filename` ends in `.m4a` |
+
+        `size_bytes` is the size of the converted file. Everything else arrives unchanged.
+
         ## Audio: Attachment vs Voice Memo
 
         Audio files sent as media parts appear as **downloadable file attachments** in iMessage.
@@ -3705,6 +3744,19 @@ class AsyncLinqAPIV3WithRawResponse:
         - **Audio:** M4A, AAC, MP3, WAV, AIFF, CAF, AMR
         - **Documents:** PDF, TXT, RTF, CSV, Office formats, ZIP
         - **Contact & Calendar:** VCF, ICS
+
+        Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Images and Audio
+
+        On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
+
+        | Contact sent | You receive |
+        |---|---|
+        | HEIC, HEIF, TIFF | JPEG: `mime_type` is `image/jpeg` and `filename` ends in `.jpeg` |
+        | CAF (voice memo) | M4A: `mime_type` is `audio/mp4` and `filename` ends in `.m4a` |
+
+        `size_bytes` is the size of the converted file. Everything else arrives unchanged.
 
         ## Audio: Attachment vs Voice Memo
 
@@ -4729,6 +4781,19 @@ class LinqAPIV3WithStreamedResponse:
         - **Documents:** PDF, TXT, RTF, CSV, Office formats, ZIP
         - **Contact & Calendar:** VCF, ICS
 
+        Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Images and Audio
+
+        On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
+
+        | Contact sent | You receive |
+        |---|---|
+        | HEIC, HEIF, TIFF | JPEG: `mime_type` is `image/jpeg` and `filename` ends in `.jpeg` |
+        | CAF (voice memo) | M4A: `mime_type` is `audio/mp4` and `filename` ends in `.m4a` |
+
+        `size_bytes` is the size of the converted file. Everything else arrives unchanged.
+
         ## Audio: Attachment vs Voice Memo
 
         Audio files sent as media parts appear as **downloadable file attachments** in iMessage.
@@ -5751,6 +5816,19 @@ class AsyncLinqAPIV3WithStreamedResponse:
         - **Audio:** M4A, AAC, MP3, WAV, AIFF, CAF, AMR
         - **Documents:** PDF, TXT, RTF, CSV, Office formats, ZIP
         - **Contact & Calendar:** VCF, ICS
+
+        Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Images and Audio
+
+        On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
+
+        | Contact sent | You receive |
+        |---|---|
+        | HEIC, HEIF, TIFF | JPEG: `mime_type` is `image/jpeg` and `filename` ends in `.jpeg` |
+        | CAF (voice memo) | M4A: `mime_type` is `audio/mp4` and `filename` ends in `.m4a` |
+
+        `size_bytes` is the size of the converted file. Everything else arrives unchanged.
 
         ## Audio: Attachment vs Voice Memo
 
