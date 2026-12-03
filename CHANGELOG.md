@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.73.1](https://github.com/linq-team/linq-python/compare/v0.73.0...v0.73.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* clarify ephemeral messages retention to fixed 24-hour window ([7bd15d3](https://github.com/linq-team/linq-python/commit/7bd15d367c8050e334d5efd307a35417425f7db7))
+
 ## [0.73.0](https://github.com/linq-team/linq-python/compare/v0.72.2...v0.73.0) (2026-12-02)
 
 
