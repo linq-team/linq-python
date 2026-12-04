@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.73.2](https://github.com/linq-team/linq-python/compare/v0.73.1...v0.73.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* remove calls api endpoints ([db73525](https://github.com/linq-team/linq-python/commit/db735255cf6289c0e85bffa0dec19c090bfae705))
+
 ## [0.73.1](https://github.com/linq-team/linq-python/compare/v0.73.0...v0.73.1) (2026-12-03)
 
 
