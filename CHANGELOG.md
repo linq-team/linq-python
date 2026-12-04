@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.73.3](https://github.com/linq-team/linq-python/compare/v0.73.2...v0.73.3) (2026-12-04)
+
+
+### Documentation
+
+* add link card expiry information ([489b6c3](https://github.com/linq-team/linq-python/commit/489b6c3700bc0f164e54ccfd64d5e753f35cea0e))
+
 ## [0.73.2](https://github.com/linq-team/linq-python/compare/v0.73.1...v0.73.2) (2026-12-04)
 
 
