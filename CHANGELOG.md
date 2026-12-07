@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.73.4](https://github.com/linq-team/linq-python/compare/v0.73.3...v0.73.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* clarify message failure behavior and deprecate error code 4006 ([4d142b4](https://github.com/linq-team/linq-python/commit/4d142b485b51f272539778e34ec95ec80019cb84))
+
 ## [0.73.3](https://github.com/linq-team/linq-python/compare/v0.73.2...v0.73.3) (2026-12-04)
 
 
