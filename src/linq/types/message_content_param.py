@@ -316,3 +316,12 @@ class MessageContentParam(TypedDict, total=False):
 
     reply_to: ReplyToParam
     """Reply to another message to create a threaded conversation"""
+
+    subject: str
+    """
+    Optional subject line, shown in bold above the message text. Supported on
+    iMessage and MMS only; SMS has no subject, so it is sent as MMS. **RCS does not
+    support a subject**: on RCS it is merged into the text as its first line, not
+    shown as a subject. Requires at least one `text` part; a subject with only media
+    is rejected with `400`.
+    """

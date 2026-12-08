@@ -92,7 +92,7 @@ class MessagesResource(SyncAPIResource):
     |---|---|---|
     | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
     | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-    | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+    | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
     | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
     | Cross-partner isolation | Enforced | Enforced |
 
@@ -167,7 +167,7 @@ class MessagesResource(SyncAPIResource):
         |---|---|---|
         | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
         | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-        | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+        | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
         | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
         | Cross-partner isolation | Enforced | Enforced |
 
@@ -411,7 +411,8 @@ class MessagesResource(SyncAPIResource):
         Edit the text content of a specific part of a previously sent message.
 
         **Note:** A message can be edited up to 5 times, and only within 15 minutes of
-        when it was originally sent.
+        when it was originally sent. Editing a message sent with a `subject` is not
+        supported; the request returns `400`.
 
         Args:
           text: New text content for the message part
@@ -933,7 +934,7 @@ class AsyncMessagesResource(AsyncAPIResource):
     |---|---|---|
     | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
     | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-    | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+    | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
     | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
     | Cross-partner isolation | Enforced | Enforced |
 
@@ -1008,7 +1009,7 @@ class AsyncMessagesResource(AsyncAPIResource):
         |---|---|---|
         | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
         | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-        | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+        | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
         | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
         | Cross-partner isolation | Enforced | Enforced |
 
@@ -1252,7 +1253,8 @@ class AsyncMessagesResource(AsyncAPIResource):
         Edit the text content of a specific part of a previously sent message.
 
         **Note:** A message can be edited up to 5 times, and only within 15 minutes of
-        when it was originally sent.
+        when it was originally sent. Editing a message sent with a `subject` is not
+        supported; the request returns `400`.
 
         Args:
           text: New text content for the message part
@@ -1804,7 +1806,7 @@ class MessagesResourceWithRawResponse:
         |---|---|---|
         | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
         | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-        | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+        | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
         | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
         | Cross-partner isolation | Enforced | Enforced |
 
@@ -1910,7 +1912,7 @@ class AsyncMessagesResourceWithRawResponse:
         |---|---|---|
         | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
         | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-        | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+        | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
         | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
         | Cross-partner isolation | Enforced | Enforced |
 
@@ -2016,7 +2018,7 @@ class MessagesResourceWithStreamingResponse:
         |---|---|---|
         | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
         | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-        | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+        | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
         | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
         | Cross-partner isolation | Enforced | Enforced |
 
@@ -2122,7 +2124,7 @@ class AsyncMessagesResourceWithStreamingResponse:
         |---|---|---|
         | Retention | Retained per the standard message-retention policy | **Hard backstop: 24 hours** from when the message is created |
         | After expiry | Message stays retrievable | Message content is no longer retrievable — `GET /v3/messages/{messageId}` returns `404` and it no longer appears in `GET /v3/chats/{chatId}/messages` |
-        | Content on expiry | N/A | Text, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
+        | Content on expiry | N/A | Text, subject, formatting, and attachment references are removed from the API surface, not blanked out in place. Metadata (identifiers, timestamps, phone numbers, delivery state) is retained; its retention is not bounded by this window |
         | Attachments | Retained | Media sent on the **ephemeral attachments tier** is removed on its own storage backstop — within roughly 24–48 hours of upload — independently of the message window, so it can outlast the 24-hour message window. Attachments on the persistent tier (including pre-uploads via `POST /v3/attachments`) are kept until you `DELETE` them |
         | Cross-partner isolation | Enforced | Enforced |
 
