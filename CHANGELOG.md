@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.74.1](https://github.com/linq-team/linq-python/compare/v0.74.0...v0.74.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* extend webhook retry window from 30 minutes to 1 hour ([021c6dd](https://github.com/linq-team/linq-python/commit/021c6dd6edc6933f144e1e278464eb25f3cb0f0b))
+
 ## [0.74.0](https://github.com/linq-team/linq-python/compare/v0.73.4...v0.74.0) (2026-12-08)
 
 
