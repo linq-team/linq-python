@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.74.0](https://github.com/linq-team/linq-python/compare/v0.73.4...v0.74.0) (2026-12-08)
+
+
+### Features
+
+* add subject line support for messages ([3c0d80b](https://github.com/linq-team/linq-python/commit/3c0d80ba100adf6f23b7adbc181dbf7ded15511f))
+
 ## [0.73.4](https://github.com/linq-team/linq-python/compare/v0.73.3...v0.73.4) (2026-12-07)
 
 
