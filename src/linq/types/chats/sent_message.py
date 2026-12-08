@@ -212,3 +212,11 @@ class SentMessage(BaseModel):
     `service` can differ from a message in it, and Apple can downgrade an individual
     message.
     """
+
+    subject: Optional[str] = None
+    """Subject line of the message, shown in bold above the text.
+
+    Null when the message has none. Only iMessage and MMS support a subject. RCS
+    does not: a subject sent over RCS arrives merged into the text as its first
+    line, and inbound RCS messages never have one.
+    """
