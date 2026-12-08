@@ -917,7 +917,7 @@ class LinqAPIV3(SyncAPIClient):
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -1050,7 +1050,7 @@ class LinqAPIV3(SyncAPIClient):
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -2154,7 +2154,7 @@ class AsyncLinqAPIV3(AsyncAPIClient):
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -2287,7 +2287,7 @@ class AsyncLinqAPIV3(AsyncAPIClient):
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -3325,7 +3325,7 @@ class LinqAPIV3WithRawResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -3458,7 +3458,7 @@ class LinqAPIV3WithRawResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -4368,7 +4368,7 @@ class AsyncLinqAPIV3WithRawResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -4501,7 +4501,7 @@ class AsyncLinqAPIV3WithRawResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -5411,7 +5411,7 @@ class LinqAPIV3WithStreamedResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -5544,7 +5544,7 @@ class LinqAPIV3WithStreamedResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -6454,7 +6454,7 @@ class AsyncLinqAPIV3WithStreamedResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers
@@ -6587,7 +6587,7 @@ class AsyncLinqAPIV3WithStreamedResponse:
         delivery status changes, reactions, typing indicators, and more.
 
         Failed deliveries (5xx, 429, network errors) are retried with exponential
-        backoff for up to 30 minutes. Each event includes a unique ID for
+        backoff for up to 1 hour. Each event includes a unique ID for
         deduplication.
 
         ## Webhook Headers

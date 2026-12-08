@@ -35,7 +35,7 @@ class WebhookSubscriptionsResource(SyncAPIResource):
     delivery status changes, reactions, typing indicators, and more.
 
     Failed deliveries (5xx, 429, network errors) are retried with exponential
-    backoff for up to 30 minutes. Each event includes a unique ID for
+    backoff for up to 1 hour. Each event includes a unique ID for
     deduplication.
 
     ## Webhook Headers
@@ -218,7 +218,7 @@ class WebhookSubscriptionsResource(SyncAPIResource):
           [Verifying Webhook Signatures](https://docs.linqapp.com/channel/imessage/guides/webhooks#verifying-webhook-signatures)
           for verification details
         - Failed deliveries (5xx, 429, network errors) are retried with exponential
-          backoff for up to 30 minutes
+          backoff for up to 1 hour
         - Client errors (4xx except 429) are not retried
 
         Args:
@@ -437,7 +437,7 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
     delivery status changes, reactions, typing indicators, and more.
 
     Failed deliveries (5xx, 429, network errors) are retried with exponential
-    backoff for up to 30 minutes. Each event includes a unique ID for
+    backoff for up to 1 hour. Each event includes a unique ID for
     deduplication.
 
     ## Webhook Headers
@@ -620,7 +620,7 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
           [Verifying Webhook Signatures](https://docs.linqapp.com/channel/imessage/guides/webhooks#verifying-webhook-signatures)
           for verification details
         - Failed deliveries (5xx, 429, network errors) are retried with exponential
-          backoff for up to 30 minutes
+          backoff for up to 1 hour
         - Client errors (4xx except 429) are not retried
 
         Args:
