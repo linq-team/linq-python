@@ -535,6 +535,10 @@ class MessagesResource(SyncAPIResource):
         GIF with a solid background has its subject cut out and peels as a still; if no
         subject is found, it peels as-is.
 
+        **On RCS**, a standard tapback is sent as its emoji (`love` goes out as ❤️), and
+        reactions from RCS recipients arrive as `custom` with the emoji in
+        `custom_emoji`.
+
         **Polls** take stickers only. Any tapback on a poll message — standard or
         `custom` — is rejected with a 400.
 
@@ -1376,6 +1380,10 @@ class AsyncMessagesResource(AsyncAPIResource):
         transparent background peels as an animated sticker, in the shape of the file. A
         GIF with a solid background has its subject cut out and peels as a still; if no
         subject is found, it peels as-is.
+
+        **On RCS**, a standard tapback is sent as its emoji (`love` goes out as ❤️), and
+        reactions from RCS recipients arrive as `custom` with the emoji in
+        `custom_emoji`.
 
         **Polls** take stickers only. Any tapback on a poll message — standard or
         `custom` — is rejected with a 400.
