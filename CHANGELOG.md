@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.75.0](https://github.com/linq-team/linq-python/compare/v0.74.1...v0.75.0) (2026-12-09)
+
+
+### Features
+
+* add rcs tapback emoji support details ([2cde735](https://github.com/linq-team/linq-python/commit/2cde735133421b105f8eecf72381622af720571f))
+
 ## [0.74.1](https://github.com/linq-team/linq-python/compare/v0.74.0...v0.74.1) (2026-12-08)
 
 
