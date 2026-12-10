@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.75.2](https://github.com/linq-team/linq-python/compare/v0.75.1...v0.75.2) (2026-12-10)
+
+
+### Chores
+
+* update release workflow to remove legacy fallback logic ([a9c3543](https://github.com/linq-team/linq-python/commit/a9c3543e38f45144be58e7fa1261084217dc0317))
+
 ## [0.75.1](https://github.com/linq-team/linq-python/compare/v0.75.0...v0.75.1) (2026-12-10)
 
 
