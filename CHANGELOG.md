@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.75.1](https://github.com/linq-team/linq-python/compare/v0.75.0...v0.75.1) (2026-12-10)
+
+
+### Chores
+
+* update release automation to use github app token ([0e2afc9](https://github.com/linq-team/linq-python/commit/0e2afc9d97e2460ec839487a7d0d2e9c43e785a3))
+
 ## [0.75.0](https://github.com/linq-team/linq-python/compare/v0.74.1...v0.75.0) (2026-12-09)
 
 
