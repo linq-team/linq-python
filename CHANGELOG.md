@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.76.0](https://github.com/linq-team/linq-python/compare/v0.75.2...v0.76.0) (2026-12-14)
+
+
+### Features
+
+* clarify delivery receipts and multi-part media behavior for sms/rcs ([c1b8d90](https://github.com/linq-team/linq-python/commit/c1b8d908d85d95012abbb849366b6aacf2531aa2))
+
 ## [0.75.2](https://github.com/linq-team/linq-python/compare/v0.75.1...v0.75.2) (2026-12-10)
 
 
