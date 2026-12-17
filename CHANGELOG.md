@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.76.2](https://github.com/linq-team/linq-python/compare/v0.76.1...v0.76.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* clarify attachment deletion behavior and cdn caching ([66a42a0](https://github.com/linq-team/linq-python/commit/66a42a0285c2c76a0b0cbee231fe20a3c8af138c))
+
 ## [0.76.1](https://github.com/linq-team/linq-python/compare/v0.76.0...v0.76.1) (2026-12-17)
 
 
