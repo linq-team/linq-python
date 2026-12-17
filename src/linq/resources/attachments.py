@@ -185,7 +185,7 @@ class AttachmentsResource(SyncAPIResource):
 
     | Status | Meaning |
     |---|---|
-    | `204 No Content` | Deletion succeeded. The attachment is removed from Linq storage. |
+    | `204 No Content` | Deletion succeeded. The attachment is removed from Linq storage; a persistent attachment's CDN URL can serve cached copies briefly (see below). |
     | `400 Bad Request` | `attachmentId` is not a valid UUID. |
     | `401 Unauthorized` | Missing or invalid API key. |
     | `404 Not Found` | Attachment does not exist or is not owned by your account. |
@@ -195,9 +195,11 @@ class AttachmentsResource(SyncAPIResource):
 
     - Messages that referenced the deleted attachment remain visible.
     - The message part that pointed at the attachment is preserved with no attachment reference.
-    - Webhook payloads previously delivered to you retain the original URL string, but downloads from that URL return `404` going forward.
+    - Webhook payloads previously delivered to you retain the original URL string. Once the URL stops serving the file, requests to it return an error (`403` or `404`).
 
-    Deletion is **irreversible**. Once `204` is returned, the bytes are gone — there is no undelete.
+    **When the URL stops working:** the file is deleted from Linq storage before `204` is returned. Ephemeral and zero-retention URLs stop working immediately. A persistent attachment's URL is served through a CDN, and copies cached at its edge locations are cleared after the `204`. Until then, the old URL can still download the file, usually for under a minute and in rare cases for a few minutes. If you need to confirm deletion, poll the URL until it returns an error.
+
+    Deletion is **irreversible**. Once `204` is returned, the file is removed from Linq storage — there is no undelete.
 
     ## Inbound Media Flow
 
@@ -464,6 +466,10 @@ class AttachmentsResource(SyncAPIResource):
         """
         Permanently delete an attachment owned by the authenticated partner.
 
+        The file is removed from storage before `204` is returned. A persistent
+        attachment's CDN URL can keep serving cached copies briefly, usually for under a
+        minute.
+
         Args:
           extra_headers: Send extra headers
 
@@ -647,7 +653,7 @@ class AsyncAttachmentsResource(AsyncAPIResource):
 
     | Status | Meaning |
     |---|---|
-    | `204 No Content` | Deletion succeeded. The attachment is removed from Linq storage. |
+    | `204 No Content` | Deletion succeeded. The attachment is removed from Linq storage; a persistent attachment's CDN URL can serve cached copies briefly (see below). |
     | `400 Bad Request` | `attachmentId` is not a valid UUID. |
     | `401 Unauthorized` | Missing or invalid API key. |
     | `404 Not Found` | Attachment does not exist or is not owned by your account. |
@@ -657,9 +663,11 @@ class AsyncAttachmentsResource(AsyncAPIResource):
 
     - Messages that referenced the deleted attachment remain visible.
     - The message part that pointed at the attachment is preserved with no attachment reference.
-    - Webhook payloads previously delivered to you retain the original URL string, but downloads from that URL return `404` going forward.
+    - Webhook payloads previously delivered to you retain the original URL string. Once the URL stops serving the file, requests to it return an error (`403` or `404`).
 
-    Deletion is **irreversible**. Once `204` is returned, the bytes are gone — there is no undelete.
+    **When the URL stops working:** the file is deleted from Linq storage before `204` is returned. Ephemeral and zero-retention URLs stop working immediately. A persistent attachment's URL is served through a CDN, and copies cached at its edge locations are cleared after the `204`. Until then, the old URL can still download the file, usually for under a minute and in rare cases for a few minutes. If you need to confirm deletion, poll the URL until it returns an error.
+
+    Deletion is **irreversible**. Once `204` is returned, the file is removed from Linq storage — there is no undelete.
 
     ## Inbound Media Flow
 
@@ -925,6 +933,10 @@ class AsyncAttachmentsResource(AsyncAPIResource):
     ) -> None:
         """
         Permanently delete an attachment owned by the authenticated partner.
+
+        The file is removed from storage before `204` is returned. A persistent
+        attachment's CDN URL can keep serving cached copies briefly, usually for under a
+        minute.
 
         Args:
           extra_headers: Send extra headers
