@@ -584,8 +584,10 @@ class ChatsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ChatUpdateResponse:
-        """
-        Update chat properties such as display name and group chat icon.
+        """Update chat properties such as display name and group chat icon.
+
+        Send
+        `group_chat_icon: ""` to remove the group chat icon.
 
         Listen for `chat.group_name_updated`, `chat.group_icon_updated`,
         `chat.group_name_update_failed`, or `chat.group_icon_update_failed` webhook
@@ -594,7 +596,9 @@ class ChatsResource(SyncAPIResource):
         Args:
           display_name: New display name for the chat (group chats only)
 
-          group_chat_icon: URL of an image to set as the group chat icon (group chats only)
+          group_chat_icon: URL of an image to set as the group chat icon (group chats only). Send an empty
+              string (`""`) to remove the current icon. The removal is confirmed by a
+              `chat.group_icon_updated` webhook with a null `new_value`.
 
           extra_headers: Send extra headers
 
@@ -1409,8 +1413,10 @@ class AsyncChatsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ChatUpdateResponse:
-        """
-        Update chat properties such as display name and group chat icon.
+        """Update chat properties such as display name and group chat icon.
+
+        Send
+        `group_chat_icon: ""` to remove the group chat icon.
 
         Listen for `chat.group_name_updated`, `chat.group_icon_updated`,
         `chat.group_name_update_failed`, or `chat.group_icon_update_failed` webhook
@@ -1419,7 +1425,9 @@ class AsyncChatsResource(AsyncAPIResource):
         Args:
           display_name: New display name for the chat (group chats only)
 
-          group_chat_icon: URL of an image to set as the group chat icon (group chats only)
+          group_chat_icon: URL of an image to set as the group chat icon (group chats only). Send an empty
+              string (`""`) to remove the current icon. The removal is confirmed by a
+              `chat.group_icon_updated` webhook with a null `new_value`.
 
           extra_headers: Send extra headers
 
