@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.76.1](https://github.com/linq-team/linq-python/compare/v0.76.0...v0.76.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* clarify group chat icon removal in update chat endpoint ([e92bdf1](https://github.com/linq-team/linq-python/commit/e92bdf16bb32f8a51a0404e0f6d2eec1ff606784))
+
 ## [0.76.0](https://github.com/linq-team/linq-python/compare/v0.75.2...v0.76.0) (2026-12-14)
 
 
