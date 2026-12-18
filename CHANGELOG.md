@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.77.0](https://github.com/linq-team/linq-python/compare/v0.76.2...v0.77.0) (2026-12-18)
+
+
+### Features
+
+* clarify idempotency behavior for failed messages and media handling ([911dc6d](https://github.com/linq-team/linq-python/commit/911dc6dc83b81da0673a56f499a825c9bdadf12e))
+
 ## [0.76.2](https://github.com/linq-team/linq-python/compare/v0.76.1...v0.76.2) (2026-12-17)
 
 
