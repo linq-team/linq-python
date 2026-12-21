@@ -886,6 +886,9 @@ class ChatsResource(SyncAPIResource):
         line has no active contact card, the request is rejected with `404` (error code
         `2012`, "Contact card not found").
 
+        On an RCS line the card is sent into the chat as a `.vcf` contact attachment, an
+        ordinary outbound message that produces the usual message webhooks.
+
         Rate limited per chat: at most 1 share per chat every 5 minutes.
 
         Args:
@@ -1714,6 +1717,9 @@ class AsyncChatsResource(AsyncAPIResource):
         [Linq dashboard](https://dashboard.linqapp.com/contact-cards). If the sending
         line has no active contact card, the request is rejected with `404` (error code
         `2012`, "Contact card not found").
+
+        On an RCS line the card is sent into the chat as a `.vcf` contact attachment, an
+        ordinary outbound message that produces the usual message webhooks.
 
         Rate limited per chat: at most 1 share per chat every 5 minutes.
 
