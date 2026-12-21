@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.78.0](https://github.com/linq-team/linq-python/compare/v0.77.0...v0.78.0) (2026-12-21)
+
+
+### Features
+
+* add rcs support to contact card sharing and management ([9db3486](https://github.com/linq-team/linq-python/commit/9db348635b9960925afcae7c68ac906d300f595d))
+
 ## [0.77.0](https://github.com/linq-team/linq-python/compare/v0.76.2...v0.77.0) (2026-12-18)
 
 
