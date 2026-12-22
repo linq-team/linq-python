@@ -234,10 +234,10 @@ class WebhookSubscriptionsResource(SyncAPIResource):
           routing_id_header: Name of the header carrying the chat id, used to hash-route before a token is
               learned. Defaults to `Linq-Chat-Id`. Ignored without `routing_key_header`.
 
-          routing_key_header:
-              Enables delivery affinity. Name of the header carrying an opaque routing token:
-              we send it on each webhook for a chat and read it back from your 2xx response,
-              so your edge can route to the cluster holding that chat. Omit to disable.
+          routing_key_header: Name of a header you choose, such as `X-Route-Token`. Return it with any value
+              on your 2xx response, and we send that value back on later webhooks for the same
+              chat, so you can route them. Events sent before we receive your response won't
+              have it, so fall back to the chat ID header. Omit to disable.
 
           extra_headers: Send extra headers
 
@@ -636,10 +636,10 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
           routing_id_header: Name of the header carrying the chat id, used to hash-route before a token is
               learned. Defaults to `Linq-Chat-Id`. Ignored without `routing_key_header`.
 
-          routing_key_header:
-              Enables delivery affinity. Name of the header carrying an opaque routing token:
-              we send it on each webhook for a chat and read it back from your 2xx response,
-              so your edge can route to the cluster holding that chat. Omit to disable.
+          routing_key_header: Name of a header you choose, such as `X-Route-Token`. Return it with any value
+              on your 2xx response, and we send that value back on later webhooks for the same
+              chat, so you can route them. Events sent before we receive your response won't
+              have it, so fall back to the chat ID header. Omit to disable.
 
           extra_headers: Send extra headers
 
