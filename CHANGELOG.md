@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.0](https://github.com/linq-team/linq-python/compare/v0.78.0...v0.79.0) (2026-12-22)
+
+
+### Features
+
+* improve routing header documentation for webhook delivery affinity ([50737e4](https://github.com/linq-team/linq-python/commit/50737e4f87dbfa4932ad83dedcd4b84d4218b09e))
+
 ## [0.78.0](https://github.com/linq-team/linq-python/compare/v0.77.0...v0.78.0) (2026-12-21)
 
 
