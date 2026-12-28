@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.2](https://github.com/linq-team/linq-python/compare/v0.79.1...v0.79.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* remove unsupported mime types from file attachment docs ([d9cbb24](https://github.com/linq-team/linq-python/commit/d9cbb2477398cd9c870d3419967efb613519adb2))
+
 ## [0.79.1](https://github.com/linq-team/linq-python/compare/v0.79.0...v0.79.1) (2026-12-28)
 
 
