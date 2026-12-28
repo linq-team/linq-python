@@ -14,7 +14,7 @@ class AttachmentCreateParams(TypedDict, total=False):
     """Supported MIME types for file attachments and media URLs.
 
     **Images:** image/jpeg, image/png, image/gif, image/heic, image/heif,
-    image/tiff, image/bmp, image/svg+xml, image/webp, image/x-icon
+    image/tiff, image/bmp, image/webp, image/x-icon
 
     **Videos:** video/mp4, video/quicktime, video/mpeg, video/mpeg2,
     video/x-msvideo, video/3gpp
@@ -25,8 +25,7 @@ class AttachmentCreateParams(TypedDict, total=False):
     **Wallet passes:** application/vnd.apple.pkpass
 
     **Documents:** application/pdf, text/plain, text/markdown, text/vcard, text/rtf,
-    text/csv, text/html, text/calendar, text/xml, application/json,
-    application/msword,
+    text/csv, text/calendar, application/json, application/msword,
     application/vnd.openxmlformats-officedocument.wordprocessingml.document,
     application/vnd.ms-excel,
     application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,
