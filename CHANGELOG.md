@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.79.1](https://github.com/linq-team/linq-python/compare/v0.79.0...v0.79.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* clarify messaging guidance for flagged delivery line status ([4dff450](https://github.com/linq-team/linq-python/commit/4dff450964c1369e86aaa3f2f307ba22a79d1c6c))
+
 ## [0.79.0](https://github.com/linq-team/linq-python/compare/v0.78.0...v0.79.0) (2026-12-22)
 
 
