@@ -188,6 +188,7 @@ class WebhookSubscriptionsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookSubscriptionCreateResponse:
         """Create a new webhook subscription to receive events at a target URL.
 
@@ -246,6 +247,8 @@ class WebhookSubscriptionsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v3/webhook-subscriptions",
@@ -260,7 +263,11 @@ class WebhookSubscriptionsResource(SyncAPIResource):
                 webhook_subscription_create_params.WebhookSubscriptionCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookSubscriptionCreateResponse,
         )
@@ -315,6 +322,7 @@ class WebhookSubscriptionsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookSubscription:
         """Update an existing webhook subscription.
 
@@ -348,6 +356,8 @@ class WebhookSubscriptionsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
@@ -365,7 +375,11 @@ class WebhookSubscriptionsResource(SyncAPIResource):
                 webhook_subscription_update_params.WebhookSubscriptionUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookSubscription,
         )
@@ -403,6 +417,7 @@ class WebhookSubscriptionsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Delete a webhook subscription.
@@ -415,6 +430,8 @@ class WebhookSubscriptionsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
@@ -422,7 +439,11 @@ class WebhookSubscriptionsResource(SyncAPIResource):
         return self._delete(
             path_template("/v3/webhook-subscriptions/{subscription_id}", subscription_id=subscription_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -590,6 +611,7 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookSubscriptionCreateResponse:
         """Create a new webhook subscription to receive events at a target URL.
 
@@ -648,6 +670,8 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v3/webhook-subscriptions",
@@ -662,7 +686,11 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
                 webhook_subscription_create_params.WebhookSubscriptionCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookSubscriptionCreateResponse,
         )
@@ -717,6 +745,7 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> WebhookSubscription:
         """Update an existing webhook subscription.
 
@@ -750,6 +779,8 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
@@ -767,7 +798,11 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
                 webhook_subscription_update_params.WebhookSubscriptionUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=WebhookSubscription,
         )
@@ -805,6 +840,7 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Delete a webhook subscription.
@@ -817,6 +853,8 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not subscription_id:
             raise ValueError(f"Expected a non-empty value for `subscription_id` but received {subscription_id!r}")
@@ -824,7 +862,11 @@ class AsyncWebhookSubscriptionsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v3/webhook-subscriptions/{subscription_id}", subscription_id=subscription_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )

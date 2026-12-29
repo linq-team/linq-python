@@ -57,6 +57,7 @@ class PaymentHandlesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentHandleConnection:
         """
         Starts connecting a customer (by phone/email) so an agent can pay on their
@@ -72,13 +73,19 @@ class PaymentHandlesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not handle:
             raise ValueError(f"Expected a non-empty value for `handle` but received {handle!r}")
         return self._post(
             path_template("/v3/payments/handles/{handle}/connect", handle=handle),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentHandleConnection,
         )
@@ -126,6 +133,7 @@ class PaymentHandlesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentHandleConnection:
         """Revokes this partner's grant for the customer.
 
@@ -140,13 +148,19 @@ class PaymentHandlesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not handle:
             raise ValueError(f"Expected a non-empty value for `handle` but received {handle!r}")
         return self._delete(
             path_template("/v3/payments/handles/{handle}/connection", handle=handle),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentHandleConnection,
         )
@@ -163,6 +177,7 @@ class PaymentHandlesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentHandleConnection:
         """
         Completes the ceremony `connect` started: verifies the code, records the
@@ -185,6 +200,8 @@ class PaymentHandlesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not handle:
             raise ValueError(f"Expected a non-empty value for `handle` but received {handle!r}")
@@ -198,7 +215,11 @@ class PaymentHandlesResource(SyncAPIResource):
                 payment_handle_verify_params.PaymentHandleVerifyParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentHandleConnection,
         )
@@ -240,6 +261,7 @@ class AsyncPaymentHandlesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentHandleConnection:
         """
         Starts connecting a customer (by phone/email) so an agent can pay on their
@@ -255,13 +277,19 @@ class AsyncPaymentHandlesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not handle:
             raise ValueError(f"Expected a non-empty value for `handle` but received {handle!r}")
         return await self._post(
             path_template("/v3/payments/handles/{handle}/connect", handle=handle),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentHandleConnection,
         )
@@ -309,6 +337,7 @@ class AsyncPaymentHandlesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentHandleConnection:
         """Revokes this partner's grant for the customer.
 
@@ -323,13 +352,19 @@ class AsyncPaymentHandlesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not handle:
             raise ValueError(f"Expected a non-empty value for `handle` but received {handle!r}")
         return await self._delete(
             path_template("/v3/payments/handles/{handle}/connection", handle=handle),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentHandleConnection,
         )
@@ -346,6 +381,7 @@ class AsyncPaymentHandlesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentHandleConnection:
         """
         Completes the ceremony `connect` started: verifies the code, records the
@@ -368,6 +404,8 @@ class AsyncPaymentHandlesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not handle:
             raise ValueError(f"Expected a non-empty value for `handle` but received {handle!r}")
@@ -381,7 +419,11 @@ class AsyncPaymentHandlesResource(AsyncAPIResource):
                 payment_handle_verify_params.PaymentHandleVerifyParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentHandleConnection,
         )

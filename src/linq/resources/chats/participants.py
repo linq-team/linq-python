@@ -71,6 +71,7 @@ class ParticipantsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ParticipantAddResponse:
         """
         Add a new participant to an existing group chat.
@@ -93,6 +94,8 @@ class ParticipantsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not chat_id:
             raise ValueError(f"Expected a non-empty value for `chat_id` but received {chat_id!r}")
@@ -100,7 +103,11 @@ class ParticipantsResource(SyncAPIResource):
             path_template("/v3/chats/{chat_id}/participants", chat_id=chat_id),
             body=maybe_transform({"handle": handle}, participant_add_params.ParticipantAddParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ParticipantAddResponse,
         )
@@ -116,6 +123,7 @@ class ParticipantsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ParticipantRemoveResponse:
         """
         Remove a participant from an existing group chat.
@@ -135,6 +143,8 @@ class ParticipantsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not chat_id:
             raise ValueError(f"Expected a non-empty value for `chat_id` but received {chat_id!r}")
@@ -142,7 +152,11 @@ class ParticipantsResource(SyncAPIResource):
             path_template("/v3/chats/{chat_id}/participants", chat_id=chat_id),
             body=maybe_transform({"handle": handle}, participant_remove_params.ParticipantRemoveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ParticipantRemoveResponse,
         )
@@ -197,6 +211,7 @@ class AsyncParticipantsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ParticipantAddResponse:
         """
         Add a new participant to an existing group chat.
@@ -219,6 +234,8 @@ class AsyncParticipantsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not chat_id:
             raise ValueError(f"Expected a non-empty value for `chat_id` but received {chat_id!r}")
@@ -226,7 +243,11 @@ class AsyncParticipantsResource(AsyncAPIResource):
             path_template("/v3/chats/{chat_id}/participants", chat_id=chat_id),
             body=await async_maybe_transform({"handle": handle}, participant_add_params.ParticipantAddParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ParticipantAddResponse,
         )
@@ -242,6 +263,7 @@ class AsyncParticipantsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ParticipantRemoveResponse:
         """
         Remove a participant from an existing group chat.
@@ -261,6 +283,8 @@ class AsyncParticipantsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not chat_id:
             raise ValueError(f"Expected a non-empty value for `chat_id` but received {chat_id!r}")
@@ -268,7 +292,11 @@ class AsyncParticipantsResource(AsyncAPIResource):
             path_template("/v3/chats/{chat_id}/participants", chat_id=chat_id),
             body=await async_maybe_transform({"handle": handle}, participant_remove_params.ParticipantRemoveParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ParticipantRemoveResponse,
         )

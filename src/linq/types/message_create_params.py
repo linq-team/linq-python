@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, Annotated, TypedDict
+from typing_extensions import Required, TypedDict
 
 from .._types import SequenceNotStr
-from .._utils import PropertyInfo
 from .message_content_param import MessageContentParam
 
 __all__ = ["MessageCreateParams", "ContinuationMessage"]
@@ -75,8 +74,6 @@ class MessageCreateParams(TypedDict, total=False):
     without this flag is rejected again. Every override is recorded against your API
     key.
     """
-
-    idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
 
 
 class ContinuationMessage(TypedDict, total=False):

@@ -49,7 +49,6 @@ class TestPaymentRequests:
             rail="stripe",
             trial_end=parse_datetime("2019-12-27T18:11:19.117Z"),
             trial_period_days=14,
-            idempotency_key="pr-abc123xyz",
         )
         assert_matches_type(PaymentRequest, payment_request, path=["response"])
 
@@ -231,7 +230,6 @@ class TestAsyncPaymentRequests:
             rail="stripe",
             trial_end=parse_datetime("2019-12-27T18:11:19.117Z"),
             trial_period_days=14,
-            idempotency_key="pr-abc123xyz",
         )
         assert_matches_type(PaymentRequest, payment_request, path=["response"])
 
