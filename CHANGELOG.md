@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.2](https://github.com/linq-team/linq-python/compare/v0.81.1...v0.81.2) (2026-12-29)
+
+
+### Documentation
+
+* clarify idempotency-key header usage and deprecate body parameter ([fa6e71b](https://github.com/linq-team/linq-python/commit/fa6e71b3395639bec632b46fcff22e2b3d4c6976))
+
 ## [0.81.1](https://github.com/linq-team/linq-python/compare/v0.81.0...v0.81.1) (2026-12-29)
 
 
