@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.0](https://github.com/linq-team/linq-python/compare/v0.80.0...v0.81.0) (2026-12-29)
+
+
+### Features
+
+* add idempotency key support to api client ([25869a7](https://github.com/linq-team/linq-python/commit/25869a77274d1c76e074f5cd5f746a04122ba688))
+
 ## [0.80.0](https://github.com/linq-team/linq-python/compare/v0.79.2...v0.80.0) (2026-12-29)
 
 
