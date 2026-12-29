@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.80.0](https://github.com/linq-team/linq-python/compare/v0.79.2...v0.80.0) (2026-12-29)
+
+
+### Features
+
+* add idempotency key support to send endpoints ([38e8d81](https://github.com/linq-team/linq-python/commit/38e8d81f2b86d44be1b6739a2357c53669fd0455))
+
 ## [0.79.2](https://github.com/linq-team/linq-python/compare/v0.79.1...v0.79.2) (2026-12-28)
 
 
