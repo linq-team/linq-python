@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.3](https://github.com/linq-team/linq-python/compare/v0.81.2...v0.81.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* clarify imessage capability check behavior and error handling ([df547dc](https://github.com/linq-team/linq-python/commit/df547dcf209494989b9434a1a60a9faa2cbb49c1))
+
 ## [0.81.2](https://github.com/linq-team/linq-python/compare/v0.81.1...v0.81.2) (2026-12-29)
 
 
