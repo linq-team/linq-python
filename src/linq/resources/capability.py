@@ -62,8 +62,10 @@ class CapabilityResource(SyncAPIResource):
         Check whether a recipient address (phone number or email) is reachable via
         iMessage.
 
-        Without `from`, the check runs from one of your phone numbers in the same
-        environment as the API token making the request.
+        The check always runs from an iMessage line. Without `from`, it uses one of your
+        iMessage lines in the same environment as the API token making the request. An
+        RCS line passed as `from` is rejected with a `400`. If you have no iMessage line
+        to check from, the response is a `403`.
 
         Args:
           address: The recipient address to check. `check_imessage` accepts an E.164 phone number
@@ -207,8 +209,10 @@ class AsyncCapabilityResource(AsyncAPIResource):
         Check whether a recipient address (phone number or email) is reachable via
         iMessage.
 
-        Without `from`, the check runs from one of your phone numbers in the same
-        environment as the API token making the request.
+        The check always runs from an iMessage line. Without `from`, it uses one of your
+        iMessage lines in the same environment as the API token making the request. An
+        RCS line passed as `from` is rejected with a `400`. If you have no iMessage line
+        to check from, the response is a `403`.
 
         Args:
           address: The recipient address to check. `check_imessage` accepts an E.164 phone number
