@@ -31,4 +31,7 @@ class Poll(TypedDict, total=False):
     options: Required[Iterable[PollOption]]
 
     idempotency_key: str
-    """Optional key to deduplicate the poll creation."""
+    """Optional key to deduplicate the poll creation.
+
+    A repeat with the same key returns the first poll and does not send it again.
+    """
