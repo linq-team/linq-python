@@ -161,6 +161,8 @@ class LinqAPIV3(SyncAPIClient):
             _strict_response_validation=_strict_response_validation,
         )
 
+        self._idempotency_header = "Idempotency-Key"
+
     @cached_property
     def chats(self) -> ChatsResource:
         from .resources.chats import ChatsResource
@@ -1399,6 +1401,8 @@ class AsyncLinqAPIV3(AsyncAPIClient):
             custom_query=default_query,
             _strict_response_validation=_strict_response_validation,
         )
+
+        self._idempotency_header = "Idempotency-Key"
 
     @cached_property
     def chats(self) -> AsyncChatsResource:

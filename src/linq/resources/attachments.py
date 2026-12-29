@@ -266,6 +266,7 @@ class AttachmentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AttachmentCreateResponse:
         """
         **This endpoint is optional.** You can send media by simply providing a URL in
@@ -398,6 +399,8 @@ class AttachmentsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v3/attachments",
@@ -410,7 +413,11 @@ class AttachmentsResource(SyncAPIResource):
                 attachment_create_params.AttachmentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AttachmentCreateResponse,
         )
@@ -461,6 +468,7 @@ class AttachmentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Permanently delete an attachment owned by the authenticated partner.
@@ -477,6 +485,8 @@ class AttachmentsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not attachment_id:
             raise ValueError(f"Expected a non-empty value for `attachment_id` but received {attachment_id!r}")
@@ -484,7 +494,11 @@ class AttachmentsResource(SyncAPIResource):
         return self._delete(
             path_template("/v3/attachments/{attachment_id}", attachment_id=attachment_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -733,6 +747,7 @@ class AsyncAttachmentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> AttachmentCreateResponse:
         """
         **This endpoint is optional.** You can send media by simply providing a URL in
@@ -865,6 +880,8 @@ class AsyncAttachmentsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v3/attachments",
@@ -877,7 +894,11 @@ class AsyncAttachmentsResource(AsyncAPIResource):
                 attachment_create_params.AttachmentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=AttachmentCreateResponse,
         )
@@ -928,6 +949,7 @@ class AsyncAttachmentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """
         Permanently delete an attachment owned by the authenticated partner.
@@ -944,6 +966,8 @@ class AsyncAttachmentsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not attachment_id:
             raise ValueError(f"Expected a non-empty value for `attachment_id` but received {attachment_id!r}")
@@ -951,7 +975,11 @@ class AsyncAttachmentsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v3/attachments/{attachment_id}", attachment_id=attachment_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )

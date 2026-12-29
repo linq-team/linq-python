@@ -88,6 +88,7 @@ class PhoneNumbersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PhoneNumberUpdateResponse:
         """Updates the forwarding number for a phone number.
 
@@ -106,6 +107,8 @@ class PhoneNumbersResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not phone_number_id:
             raise ValueError(f"Expected a non-empty value for `phone_number_id` but received {phone_number_id!r}")
@@ -115,7 +118,11 @@ class PhoneNumbersResource(SyncAPIResource):
                 {"forwarding_number": forwarding_number}, phone_number_update_params.PhoneNumberUpdateParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PhoneNumberUpdateResponse,
         )
@@ -196,6 +203,7 @@ class PhoneNumbersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ReputationAuditStarted:
         """
         Starts an asynchronous reputation audit for a line and returns an `audit_id`.
@@ -219,13 +227,19 @@ class PhoneNumbersResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return self._post(
             path_template("/v3/phone_numbers/{phone_number}/reputation_audit", phone_number=phone_number),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ReputationAuditStarted,
         )
@@ -293,6 +307,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PhoneNumberUpdateResponse:
         """Updates the forwarding number for a phone number.
 
@@ -311,6 +326,8 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not phone_number_id:
             raise ValueError(f"Expected a non-empty value for `phone_number_id` but received {phone_number_id!r}")
@@ -320,7 +337,11 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
                 {"forwarding_number": forwarding_number}, phone_number_update_params.PhoneNumberUpdateParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PhoneNumberUpdateResponse,
         )
@@ -401,6 +422,7 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> ReputationAuditStarted:
         """
         Starts an asynchronous reputation audit for a line and returns an `audit_id`.
@@ -424,13 +446,19 @@ class AsyncPhoneNumbersResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
         return await self._post(
             path_template("/v3/phone_numbers/{phone_number}/reputation_audit", phone_number=phone_number),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=ReputationAuditStarted,
         )

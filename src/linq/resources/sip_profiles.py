@@ -74,6 +74,7 @@ class SipProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> SipProfile:
         """
         ## SIP configuration
@@ -111,6 +112,8 @@ class SipProfilesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return self._post(
             "/v3/sip-profiles",
@@ -123,7 +126,11 @@ class SipProfilesResource(SyncAPIResource):
                 sip_profile_create_params.SipProfileCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=SipProfile,
         )
@@ -174,6 +181,7 @@ class SipProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> SipProfile:
         """Update a SIP profile.
 
@@ -190,6 +198,8 @@ class SipProfilesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not sip_profile_id:
             raise ValueError(f"Expected a non-empty value for `sip_profile_id` but received {sip_profile_id!r}")
@@ -204,7 +214,11 @@ class SipProfilesResource(SyncAPIResource):
                 sip_profile_update_params.SipProfileUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=SipProfile,
         )
@@ -238,6 +252,7 @@ class SipProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """Delete a SIP profile.
 
@@ -252,6 +267,8 @@ class SipProfilesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not sip_profile_id:
             raise ValueError(f"Expected a non-empty value for `sip_profile_id` but received {sip_profile_id!r}")
@@ -259,7 +276,11 @@ class SipProfilesResource(SyncAPIResource):
         return self._delete(
             path_template("/v3/sip-profiles/{sip_profile_id}", sip_profile_id=sip_profile_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -275,6 +296,7 @@ class SipProfilesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> SipProfileAssignResponse:
         """
         ## SIP configuration
@@ -310,6 +332,8 @@ class SipProfilesResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
@@ -317,7 +341,11 @@ class SipProfilesResource(SyncAPIResource):
             path_template("/v3/phone-numbers/{phone_number}/sip-profile", phone_number=phone_number),
             body=maybe_transform({"sip_profile_id": sip_profile_id}, sip_profile_assign_params.SipProfileAssignParams),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=SipProfileAssignResponse,
         )
@@ -372,6 +400,7 @@ class AsyncSipProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> SipProfile:
         """
         ## SIP configuration
@@ -409,6 +438,8 @@ class AsyncSipProfilesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         return await self._post(
             "/v3/sip-profiles",
@@ -421,7 +452,11 @@ class AsyncSipProfilesResource(AsyncAPIResource):
                 sip_profile_create_params.SipProfileCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=SipProfile,
         )
@@ -472,6 +507,7 @@ class AsyncSipProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> SipProfile:
         """Update a SIP profile.
 
@@ -488,6 +524,8 @@ class AsyncSipProfilesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not sip_profile_id:
             raise ValueError(f"Expected a non-empty value for `sip_profile_id` but received {sip_profile_id!r}")
@@ -502,7 +540,11 @@ class AsyncSipProfilesResource(AsyncAPIResource):
                 sip_profile_update_params.SipProfileUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=SipProfile,
         )
@@ -536,6 +578,7 @@ class AsyncSipProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> None:
         """Delete a SIP profile.
 
@@ -550,6 +593,8 @@ class AsyncSipProfilesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not sip_profile_id:
             raise ValueError(f"Expected a non-empty value for `sip_profile_id` but received {sip_profile_id!r}")
@@ -557,7 +602,11 @@ class AsyncSipProfilesResource(AsyncAPIResource):
         return await self._delete(
             path_template("/v3/sip-profiles/{sip_profile_id}", sip_profile_id=sip_profile_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=NoneType,
         )
@@ -573,6 +622,7 @@ class AsyncSipProfilesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> SipProfileAssignResponse:
         """
         ## SIP configuration
@@ -608,6 +658,8 @@ class AsyncSipProfilesResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not phone_number:
             raise ValueError(f"Expected a non-empty value for `phone_number` but received {phone_number!r}")
@@ -617,7 +669,11 @@ class AsyncSipProfilesResource(AsyncAPIResource):
                 {"sip_profile_id": sip_profile_id}, sip_profile_assign_params.SipProfileAssignParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=SipProfileAssignResponse,
         )

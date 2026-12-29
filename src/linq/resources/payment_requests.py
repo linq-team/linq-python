@@ -10,7 +10,7 @@ import httpx
 
 from ..types import payment_request_list_params, payment_request_create_params
 from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from .._utils import path_template, maybe_transform, strip_not_given, async_maybe_transform
+from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import (
@@ -252,13 +252,13 @@ class PaymentRequestsResource(SyncAPIResource):
         rail: Literal["stripe", "natural"] | Omit = omit,
         trial_end: Union[str, datetime] | Omit = omit,
         trial_period_days: int | Omit = omit,
-        idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentRequest:
         """
         Creates a payment request and returns a `checkout_url` the recipient opens to
@@ -341,8 +341,9 @@ class PaymentRequestsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
-        extra_headers = {**strip_not_given({"Idempotency-Key": idempotency_key}), **(extra_headers or {})}
         return self._post(
             "/v3/payment_requests",
             body=maybe_transform(
@@ -365,7 +366,11 @@ class PaymentRequestsResource(SyncAPIResource):
                 payment_request_create_params.PaymentRequestCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentRequest,
         )
@@ -465,6 +470,7 @@ class PaymentRequestsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentRequest:
         """
         Cancels an unpaid payment request: the underlying payment intent is canceled and
@@ -479,13 +485,19 @@ class PaymentRequestsResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_request_id:
             raise ValueError(f"Expected a non-empty value for `payment_request_id` but received {payment_request_id!r}")
         return self._post(
             path_template("/v3/payment_requests/{payment_request_id}/cancel", payment_request_id=payment_request_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentRequest,
         )
@@ -717,13 +729,13 @@ class AsyncPaymentRequestsResource(AsyncAPIResource):
         rail: Literal["stripe", "natural"] | Omit = omit,
         trial_end: Union[str, datetime] | Omit = omit,
         trial_period_days: int | Omit = omit,
-        idempotency_key: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentRequest:
         """
         Creates a payment request and returns a `checkout_url` the recipient opens to
@@ -806,8 +818,9 @@ class AsyncPaymentRequestsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
-        extra_headers = {**strip_not_given({"Idempotency-Key": idempotency_key}), **(extra_headers or {})}
         return await self._post(
             "/v3/payment_requests",
             body=await async_maybe_transform(
@@ -830,7 +843,11 @@ class AsyncPaymentRequestsResource(AsyncAPIResource):
                 payment_request_create_params.PaymentRequestCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentRequest,
         )
@@ -930,6 +947,7 @@ class AsyncPaymentRequestsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentRequest:
         """
         Cancels an unpaid payment request: the underlying payment intent is canceled and
@@ -944,13 +962,19 @@ class AsyncPaymentRequestsResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not payment_request_id:
             raise ValueError(f"Expected a non-empty value for `payment_request_id` but received {payment_request_id!r}")
         return await self._post(
             path_template("/v3/payment_requests/{payment_request_id}/cancel", payment_request_id=payment_request_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentRequest,
         )

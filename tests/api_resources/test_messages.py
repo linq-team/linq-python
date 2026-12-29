@@ -92,7 +92,6 @@ class TestMessages:
             exclude_from=["+12052535597"],
             force_notify=False,
             override_optout=False,
-            idempotency_key="send-abc123xyz",
         )
         assert_matches_type(MessageCreateResponse, message, path=["response"])
 
@@ -613,7 +612,6 @@ class TestAsyncMessages:
             exclude_from=["+12052535597"],
             force_notify=False,
             override_optout=False,
-            idempotency_key="send-abc123xyz",
         )
         assert_matches_type(MessageCreateResponse, message, path=["response"])
 

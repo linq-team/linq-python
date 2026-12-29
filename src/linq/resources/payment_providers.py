@@ -92,6 +92,7 @@ class PaymentProvidersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentProviderConnectResponse:
         """Begins connecting your organization to a payment provider (e.g.
 
@@ -109,6 +110,8 @@ class PaymentProvidersResource(SyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not provider:
             raise ValueError(f"Expected a non-empty value for `provider` but received {provider!r}")
@@ -118,7 +121,11 @@ class PaymentProvidersResource(SyncAPIResource):
                 {"return_url": return_url}, payment_provider_connect_params.PaymentProviderConnectParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentProviderConnectResponse,
         )
@@ -194,6 +201,7 @@ class AsyncPaymentProvidersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        idempotency_key: str | None = None,
     ) -> PaymentProviderConnectResponse:
         """Begins connecting your organization to a payment provider (e.g.
 
@@ -211,6 +219,8 @@ class AsyncPaymentProvidersResource(AsyncAPIResource):
           extra_body: Add additional JSON properties to the request
 
           timeout: Override the client-level default timeout for this request, in seconds
+
+          idempotency_key: Specify a custom idempotency key for this request
         """
         if not provider:
             raise ValueError(f"Expected a non-empty value for `provider` but received {provider!r}")
@@ -220,7 +230,11 @@ class AsyncPaymentProvidersResource(AsyncAPIResource):
                 {"return_url": return_url}, payment_provider_connect_params.PaymentProviderConnectParams
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                idempotency_key=idempotency_key,
             ),
             cast_to=PaymentProviderConnectResponse,
         )

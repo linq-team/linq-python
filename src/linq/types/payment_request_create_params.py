@@ -108,8 +108,6 @@ class PaymentRequestCreateParams(TypedDict, total=False):
     `trial_end`.
     """
 
-    idempotency_key: Annotated[str, PropertyInfo(alias="Idempotency-Key")]
-
 
 class Discount(TypedDict, total=False):
     """Subscription mode only.
