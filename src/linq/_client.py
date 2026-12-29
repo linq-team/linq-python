@@ -319,6 +319,12 @@ class LinqAPIV3(SyncAPIClient):
 
         Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
 
+        ## Receiving Attachments
+
+        If a file can't be retrieved, the received message omits that media part and keeps the text and any other available files.
+        If no parts remain, the `message.received` webhook sends `parts: []`.
+        The parts that remain keep their original part index, so a reaction or reply can point to an index that is higher than their position in `parts`.
+
         ## Receiving Images and Audio
 
         On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
@@ -1560,6 +1566,12 @@ class AsyncLinqAPIV3(AsyncAPIClient):
 
         Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
 
+        ## Receiving Attachments
+
+        If a file can't be retrieved, the received message omits that media part and keeps the text and any other available files.
+        If no parts remain, the `message.received` webhook sends `parts: []`.
+        The parts that remain keep their original part index, so a reaction or reply can point to an index that is higher than their position in `parts`.
+
         ## Receiving Images and Audio
 
         On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
@@ -2733,6 +2745,12 @@ class LinqAPIV3WithRawResponse:
 
         Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
 
+        ## Receiving Attachments
+
+        If a file can't be retrieved, the received message omits that media part and keeps the text and any other available files.
+        If no parts remain, the `message.received` webhook sends `parts: []`.
+        The parts that remain keep their original part index, so a reaction or reply can point to an index that is higher than their position in `parts`.
+
         ## Receiving Images and Audio
 
         On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
@@ -3777,6 +3795,12 @@ class AsyncLinqAPIV3WithRawResponse:
         - **Contact & Calendar:** VCF, ICS
 
         Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Attachments
+
+        If a file can't be retrieved, the received message omits that media part and keeps the text and any other available files.
+        If no parts remain, the `message.received` webhook sends `parts: []`.
+        The parts that remain keep their original part index, so a reaction or reply can point to an index that is higher than their position in `parts`.
 
         ## Receiving Images and Audio
 
@@ -4823,6 +4847,12 @@ class LinqAPIV3WithStreamedResponse:
 
         Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
 
+        ## Receiving Attachments
+
+        If a file can't be retrieved, the received message omits that media part and keeps the text and any other available files.
+        If no parts remain, the `message.received` webhook sends `parts: []`.
+        The parts that remain keep their original part index, so a reaction or reply can point to an index that is higher than their position in `parts`.
+
         ## Receiving Images and Audio
 
         On iMessage lines, inbound HEIC, HEIF, TIFF and CAF media is converted before it reaches you, so you don't need to transcode it yourself:
@@ -5867,6 +5897,12 @@ class AsyncLinqAPIV3WithStreamedResponse:
         - **Contact & Calendar:** VCF, ICS
 
         Files you send are delivered as-is. The exception is voice memos: MP3 and M4A are converted to CAF so they play as voice messages.
+
+        ## Receiving Attachments
+
+        If a file can't be retrieved, the received message omits that media part and keeps the text and any other available files.
+        If no parts remain, the `message.received` webhook sends `parts: []`.
+        The parts that remain keep their original part index, so a reaction or reply can point to an index that is higher than their position in `parts`.
 
         ## Receiving Images and Audio
 
