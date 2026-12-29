@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.1](https://github.com/linq-team/linq-python/compare/v0.81.0...v0.81.1) (2026-12-29)
+
+
+### Documentation
+
+* add section about handling missing attachments in received messages ([a01f125](https://github.com/linq-team/linq-python/commit/a01f1253e740bc71d985ba876202eb31110a95b0))
+
 ## [0.81.0](https://github.com/linq-team/linq-python/compare/v0.80.0...v0.81.0) (2026-12-29)
 
 
