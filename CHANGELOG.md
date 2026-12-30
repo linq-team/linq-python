@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.82.0](https://github.com/linq-team/linq-python/compare/v0.81.3...v0.82.0) (2026-12-30)
+
+
+### Features
+
+* add chat details to message failed webhook events ([26633c8](https://github.com/linq-team/linq-python/commit/26633c8449259685d45f3a6ae329b23e8a057a9b))
+
 ## [0.81.3](https://github.com/linq-team/linq-python/compare/v0.81.2...v0.81.3) (2026-12-29)
 
 
