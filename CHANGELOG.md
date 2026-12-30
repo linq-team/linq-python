@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.82.2](https://github.com/linq-team/linq-python/compare/v0.82.1...v0.82.2) (2026-12-30)
+
+
+### Chores
+
+* update example request parameters in readme ([ba715ca](https://github.com/linq-team/linq-python/commit/ba715ca25b6ee1646fde7f6485ed9bdb569c1046))
+
 ## [0.82.1](https://github.com/linq-team/linq-python/compare/v0.82.0...v0.82.1) (2026-12-30)
 
 
