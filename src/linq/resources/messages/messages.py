@@ -222,6 +222,7 @@ class MessagesResource(SyncAPIResource):
         continuation_message: message_create_params.ContinuationMessage | Omit = omit,
         exclude_from: SequenceNotStr[str] | Omit = omit,
         force_notify: bool | Omit = omit,
+        line_type: Literal["iMessage", "RCS"] | Omit = omit,
         override_optout: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -268,6 +269,24 @@ class MessagesResource(SyncAPIResource):
         than one. An exclusion never abandons a live chat or moves it to a new number,
         so if the only chat these recipients have is on an excluded line, that chat is
         still used. `from` tells you the line that was actually used.
+
+        ## Choosing an iMessage or RCS line
+
+        By default, an existing chat on any of your lines, `iMessage` or `RCS`, is
+        reused before a new chat is opened. A new chat is opened only from your
+        `iMessage` lines. If none of them can take the send, it returns `409`; it does
+        not switch to an `RCS` line. If you have no `iMessage` lines, the new chat is
+        opened from an `RCS` line.
+
+        Set `line_type` to send only from lines with that message service, `iMessage` or
+        `RCS`. An existing chat on one of those lines is still reused first. A chat on a
+        line with the other message service is not, so the recipients may get a new chat
+        from a different number (`from_selection.reason = new_best_number`). If no line
+        with that message service is available, the send returns `409`; it never
+        switches to the other message service's lines.
+
+        `line_type` chooses the line, not how the message is delivered. An iMessage line
+        can still send RCS or SMS to a recipient without iMessage.
 
         ## Differences from POST /v3/chats
 
@@ -326,6 +345,12 @@ class MessagesResource(SyncAPIResource):
               Best effort: ignored for SMS and RCS, and a no-op when the recipient was already
               notified.
 
+          line_type: The kind of line: `iMessage` for an iMessage-capable line, `RCS` for an RCS-only
+              line, which sends RCS and SMS but never iMessage. Same values as the `type`
+              parameter on `GET /v3/available_number`. A property of the line itself, so
+              unlike `service` it does not change with the conversation: an iMessage-capable
+              line can still carry an RCS or SMS conversation.
+
           override_optout: Send even though the recipient asked you to stop (`403`, error code `2024`).
               Applies to this request only: the opt-out stays in place, so the next send
               without this flag is rejected again. Every override is recorded against your API
@@ -350,6 +375,7 @@ class MessagesResource(SyncAPIResource):
                     "continuation_message": continuation_message,
                     "exclude_from": exclude_from,
                     "force_notify": force_notify,
+                    "line_type": line_type,
                     "override_optout": override_optout,
                 },
                 message_create_params.MessageCreateParams,
@@ -1108,6 +1134,7 @@ class AsyncMessagesResource(AsyncAPIResource):
         continuation_message: message_create_params.ContinuationMessage | Omit = omit,
         exclude_from: SequenceNotStr[str] | Omit = omit,
         force_notify: bool | Omit = omit,
+        line_type: Literal["iMessage", "RCS"] | Omit = omit,
         override_optout: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1154,6 +1181,24 @@ class AsyncMessagesResource(AsyncAPIResource):
         than one. An exclusion never abandons a live chat or moves it to a new number,
         so if the only chat these recipients have is on an excluded line, that chat is
         still used. `from` tells you the line that was actually used.
+
+        ## Choosing an iMessage or RCS line
+
+        By default, an existing chat on any of your lines, `iMessage` or `RCS`, is
+        reused before a new chat is opened. A new chat is opened only from your
+        `iMessage` lines. If none of them can take the send, it returns `409`; it does
+        not switch to an `RCS` line. If you have no `iMessage` lines, the new chat is
+        opened from an `RCS` line.
+
+        Set `line_type` to send only from lines with that message service, `iMessage` or
+        `RCS`. An existing chat on one of those lines is still reused first. A chat on a
+        line with the other message service is not, so the recipients may get a new chat
+        from a different number (`from_selection.reason = new_best_number`). If no line
+        with that message service is available, the send returns `409`; it never
+        switches to the other message service's lines.
+
+        `line_type` chooses the line, not how the message is delivered. An iMessage line
+        can still send RCS or SMS to a recipient without iMessage.
 
         ## Differences from POST /v3/chats
 
@@ -1212,6 +1257,12 @@ class AsyncMessagesResource(AsyncAPIResource):
               Best effort: ignored for SMS and RCS, and a no-op when the recipient was already
               notified.
 
+          line_type: The kind of line: `iMessage` for an iMessage-capable line, `RCS` for an RCS-only
+              line, which sends RCS and SMS but never iMessage. Same values as the `type`
+              parameter on `GET /v3/available_number`. A property of the line itself, so
+              unlike `service` it does not change with the conversation: an iMessage-capable
+              line can still carry an RCS or SMS conversation.
+
           override_optout: Send even though the recipient asked you to stop (`403`, error code `2024`).
               Applies to this request only: the opt-out stays in place, so the next send
               without this flag is rejected again. Every override is recorded against your API
@@ -1236,6 +1287,7 @@ class AsyncMessagesResource(AsyncAPIResource):
                     "continuation_message": continuation_message,
                     "exclude_from": exclude_from,
                     "force_notify": force_notify,
+                    "line_type": line_type,
                     "override_optout": override_optout,
                 },
                 message_create_params.MessageCreateParams,

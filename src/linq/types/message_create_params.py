@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import Literal, Required, TypedDict
 
 from .._types import SequenceNotStr
 from .message_content_param import MessageContentParam
@@ -65,6 +65,15 @@ class MessageCreateParams(TypedDict, total=False):
     If the recipient has Do Not Disturb or another Focus on and the message is
     delivered silently, alert them anyway (iMessage's "Notify Anyway"). Best effort:
     ignored for SMS and RCS, and a no-op when the recipient was already notified.
+    """
+
+    line_type: Literal["iMessage", "RCS"]
+    """
+    The kind of line: `iMessage` for an iMessage-capable line, `RCS` for an RCS-only
+    line, which sends RCS and SMS but never iMessage. Same values as the `type`
+    parameter on `GET /v3/available_number`. A property of the line itself, so
+    unlike `service` it does not change with the conversation: an iMessage-capable
+    line can still carry an RCS or SMS conversation.
     """
 
     override_optout: bool
