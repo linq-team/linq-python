@@ -43,8 +43,15 @@ client = LinqAPIV3(
 
 chat = client.chats.create(
     from_="+12052535597",
-    message={},
-    to=["+12052532136"],
+    message={
+        "parts": [
+            {
+                "type": "text",
+                "value": "Hello from Linq!",
+            }
+        ]
+    },
+    to=["+14155559876"],
 )
 print(chat.chat)
 ```
@@ -71,8 +78,15 @@ client = AsyncLinqAPIV3(
 async def main() -> None:
     chat = await client.chats.create(
         from_="+12052535597",
-        message={},
-        to=["+12052532136"],
+        message={
+            "parts": [
+                {
+                    "type": "text",
+                    "value": "Hello from Linq!",
+                }
+            ]
+        },
+        to=["+14155559876"],
     )
     print(chat.chat)
 
@@ -109,8 +123,15 @@ async def main() -> None:
     ) as client:
         chat = await client.chats.create(
             from_="+12052535597",
-            message={},
-            to=["+12052532136"],
+            message={
+                "parts": [
+                    {
+                        "type": "text",
+                        "value": "Hello from Linq!",
+                    }
+                ]
+            },
+            to=["+14155559876"],
         )
         print(chat.chat)
 
@@ -232,8 +253,15 @@ client = LinqAPIV3()
 try:
     client.chats.create(
         from_="+12052535597",
-        message={},
-        to=["+12052532136"],
+        message={
+            "parts": [
+                {
+                    "type": "text",
+                    "value": "Hello from Linq!",
+                }
+            ]
+        },
+        to=["+14155559876"],
     )
 except linq.APIConnectionError as e:
     print("The server could not be reached")
@@ -279,8 +307,15 @@ client = LinqAPIV3(
 # Or, configure per-request:
 client.with_options(max_retries=5).chats.create(
     from_="+12052535597",
-    message={},
-    to=["+12052532136"],
+    message={
+        "parts": [
+            {
+                "type": "text",
+                "value": "Hello from Linq!",
+            }
+        ]
+    },
+    to=["+14155559876"],
 )
 ```
 
@@ -306,8 +341,15 @@ client = LinqAPIV3(
 # Override per-request:
 client.with_options(timeout=5.0).chats.create(
     from_="+12052535597",
-    message={},
-    to=["+12052532136"],
+    message={
+        "parts": [
+            {
+                "type": "text",
+                "value": "Hello from Linq!",
+            }
+        ]
+    },
+    to=["+14155559876"],
 )
 ```
 
@@ -351,8 +393,13 @@ from linq import LinqAPIV3
 client = LinqAPIV3()
 response = client.chats.with_raw_response.create(
     from_="+12052535597",
-    message={},
-    to=["+12052532136"],
+    message={
+        "parts": [{
+            "type": "text",
+            "value": "Hello from Linq!",
+        }]
+    },
+    to=["+14155559876"],
 )
 print(response.headers.get('X-My-Header'))
 
@@ -373,8 +420,15 @@ To stream the response body, use `.with_streaming_response` instead, which requi
 ```python
 with client.chats.with_streaming_response.create(
     from_="+12052535597",
-    message={},
-    to=["+12052532136"],
+    message={
+        "parts": [
+            {
+                "type": "text",
+                "value": "Hello from Linq!",
+            }
+        ]
+    },
+    to=["+14155559876"],
 ) as response:
     print(response.headers.get("X-My-Header"))
 
