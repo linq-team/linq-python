@@ -173,7 +173,7 @@ class DataWebhookSubscription(BaseModel):
     """Event types it listens for. Only on `webhook_subscription.created`."""
 
     target_url: Optional[str] = None
-    """Sent without credentials, query string or fragment."""
+    """Scheme and host only."""
 
 
 class Data(BaseModel):
