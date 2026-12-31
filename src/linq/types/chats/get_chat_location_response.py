@@ -27,7 +27,7 @@ class DataFeatureProperties(BaseModel):
     """City or locality name"""
 
     updated_at: Optional[datetime] = None
-    """When the location was last updated"""
+    """When the person's phone reported this location"""
 
 
 class DataFeature(BaseModel):

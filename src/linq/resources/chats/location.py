@@ -42,7 +42,8 @@ class LocationResource(SyncAPIResource):
     ### Freshness
 
     Each feature's `properties.updated_at` tells you when that participant's
-    location was last updated — use it to judge freshness.
+    phone reported the location — use it to judge freshness. If a phone is off or
+    has no signal, you get its last known location with the time it had then.
 
     ### Polling guidance
 
@@ -112,8 +113,8 @@ class LocationResource(SyncAPIResource):
         is available yet. If sharing started but this stays empty, see the **Location
         Sharing** overview.
 
-        Poll this endpoint to track a moving contact. `properties.updated_at` reflects
-        when each participant's location was last updated. There is no coordinate-update
+        Poll this endpoint to track a moving contact. `properties.updated_at` is when
+        each participant's phone reported the location. There is no coordinate-update
         webhook. See the **Location Sharing** overview for polling guidance.
 
         Args:
@@ -271,7 +272,8 @@ class AsyncLocationResource(AsyncAPIResource):
     ### Freshness
 
     Each feature's `properties.updated_at` tells you when that participant's
-    location was last updated — use it to judge freshness.
+    phone reported the location — use it to judge freshness. If a phone is off or
+    has no signal, you get its last known location with the time it had then.
 
     ### Polling guidance
 
@@ -341,8 +343,8 @@ class AsyncLocationResource(AsyncAPIResource):
         is available yet. If sharing started but this stays empty, see the **Location
         Sharing** overview.
 
-        Poll this endpoint to track a moving contact. `properties.updated_at` reflects
-        when each participant's location was last updated. There is no coordinate-update
+        Poll this endpoint to track a moving contact. `properties.updated_at` is when
+        each participant's phone reported the location. There is no coordinate-update
         webhook. See the **Location Sharing** overview for polling guidance.
 
         Args:
