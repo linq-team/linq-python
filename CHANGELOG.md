@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.83.2](https://github.com/linq-team/linq-python/compare/v0.83.1...v0.83.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* clarify location timestamp represents phone report time ([a9bfd97](https://github.com/linq-team/linq-python/commit/a9bfd9793e6f66511324ff667b797c83fb9782da))
+
 ## [0.83.1](https://github.com/linq-team/linq-python/compare/v0.83.0...v0.83.1) (2026-12-31)
 
 
