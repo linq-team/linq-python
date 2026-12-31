@@ -219,7 +219,8 @@ class ChatsResource(SyncAPIResource):
         ### Freshness
 
         Each feature's `properties.updated_at` tells you when that participant's
-        location was last updated — use it to judge freshness.
+        phone reported the location — use it to judge freshness. If a phone is off or
+        has no signal, you get its last known location with the time it had then.
 
         ### Polling guidance
 
@@ -1093,7 +1094,8 @@ class AsyncChatsResource(AsyncAPIResource):
         ### Freshness
 
         Each feature's `properties.updated_at` tells you when that participant's
-        location was last updated — use it to judge freshness.
+        phone reported the location — use it to judge freshness. If a phone is off or
+        has no signal, you get its last known location with the time it had then.
 
         ### Polling guidance
 
@@ -1995,7 +1997,8 @@ class ChatsResourceWithRawResponse:
         ### Freshness
 
         Each feature's `properties.updated_at` tells you when that participant's
-        location was last updated — use it to judge freshness.
+        phone reported the location — use it to judge freshness. If a phone is off or
+        has no signal, you get its last known location with the time it had then.
 
         ### Polling guidance
 
@@ -2282,7 +2285,8 @@ class AsyncChatsResourceWithRawResponse:
         ### Freshness
 
         Each feature's `properties.updated_at` tells you when that participant's
-        location was last updated — use it to judge freshness.
+        phone reported the location — use it to judge freshness. If a phone is off or
+        has no signal, you get its last known location with the time it had then.
 
         ### Polling guidance
 
@@ -2569,7 +2573,8 @@ class ChatsResourceWithStreamingResponse:
         ### Freshness
 
         Each feature's `properties.updated_at` tells you when that participant's
-        location was last updated — use it to judge freshness.
+        phone reported the location — use it to judge freshness. If a phone is off or
+        has no signal, you get its last known location with the time it had then.
 
         ### Polling guidance
 
@@ -2856,7 +2861,8 @@ class AsyncChatsResourceWithStreamingResponse:
         ### Freshness
 
         Each feature's `properties.updated_at` tells you when that participant's
-        location was last updated — use it to judge freshness.
+        phone reported the location — use it to judge freshness. If a phone is off or
+        has no signal, you get its last known location with the time it had then.
 
         ### Polling guidance
 
