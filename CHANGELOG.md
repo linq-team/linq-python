@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.83.1](https://github.com/linq-team/linq-python/compare/v0.83.0...v0.83.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* clarify webhook target_url contains only scheme and host ([abfafc3](https://github.com/linq-team/linq-python/commit/abfafc3bc7bca0c48aa051faf2580ccf0972b39a))
+
 ## [0.83.0](https://github.com/linq-team/linq-python/compare/v0.82.2...v0.83.0) (2026-12-30)
 
 
